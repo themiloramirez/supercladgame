@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SuperClad · Dinos</title>
+<meta name="claude:search" content="Sitio web sencillo de SuperClad, una plataforma de juegos de cartas: inicio con quiénes somos, principios y contacto; página de dinosaurios y página de seres fantásticos con reglas y galería de cartas estilo Art Nouveau. Bilingüe español e inglés en la página de seres.">
+<meta name="description" content="SuperClad: juego de cartas de dinosaurios con rigor científico. 48 géneros, 6 bandos.">
+<meta property="og:title" content="SuperClad · Dinos">
+<meta property="og:description" content="SuperClad: juego de cartas de dinosaurios con rigor científico. 48 géneros, 6 bandos.">
+<meta property="og:image" content="https://supercladgame.com/img/colectivas/og_dinos.jpg">
+<meta property="og:url" content="https://supercladgame.com/dinos/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/marca/C_plumas.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+
+</head>
+<body class="dinos">
+<header class="barra"><div class="envoltura">
+<a class="marca-chica" href="../">SUPERCLAD</a>
+<nav><a href="../">Inicio</a><a href="../dinos/" aria-current="page">Dinos</a><a href="../seres/">Seres</a></nav>
+</div></header>
+<main>
+<section class="portada envoltura">
+<h1 class="logo" aria-label="SuperClad"><span>SUPER</span><img src="../img/marca/C_plumas.png" alt=""><span>LAD</span></h1>
+<p class="lema">48 dinosaurios · 6 bandos · un poco de caos del Cretácico</p>
+<p style="margin-top:18px"><span class="obra">En construcción</span></p>
+</section>
+<figure class="colectiva envoltura"><img src="../img/colectivas/dinos.jpg" alt="Tyrannosaurus, Triceratops, Ankylosaurus y Torosaurus en Hell Creek ven pasar el asteroide"><figcaption>Hell Creek, la última tarde del Cretácico</figcaption></figure>
+<section class="seccion envoltura estrecho">
+<p>SuperClad es un juego de cartas al estilo de las batallas de valores: eliges un número de tu carta y retas a la otra. La diferencia es que cada valor sale de la literatura científica, y cada empate se resuelve con una pregunta de verdadero o falso escrita al reverso.</p>
+<p>Seis bandos de ocho: tiranosauroideos, ceratopsios, saurópodos, lambeosaurinos, anquilosáuridos y celurosaurios. Muy pronto, aquí: reglas, fichas y dónde conseguirlo.</p>
+</section>
+<section class="seccion envoltura">
+<div class="galeria">
+<figure><img src="../img/dinos/triceratops.jpg" alt="Triceratops" loading="lazy"><figcaption>Triceratops</figcaption></figure>
+<figure><img src="../img/dinos/velociraptor.jpg" alt="Velociraptor" loading="lazy"><figcaption>Velociraptor</figcaption></figure>
+<figure><img src="../img/dinos/brachiosaurus.jpg" alt="Brachiosaurus" loading="lazy"><figcaption>Brachiosaurus</figcaption></figure>
+<figure><img src="../img/dinos/parasaurolophus.jpg" alt="Parasaurolophus" loading="lazy"><figcaption>Parasaurolophus</figcaption></figure>
+<figure><img src="../img/dinos/ankylosaurus.jpg" alt="Ankylosaurus" loading="lazy"><figcaption>Ankylosaurus</figcaption></figure>
+<figure><img src="../img/dinos/therizinosaurus.jpg" alt="Therizinosaurus" loading="lazy"><figcaption>Therizinosaurus</figcaption></figure>
+<figure><img src="../img/dinos/archaeopteryx.jpg" alt="Archaeopteryx" loading="lazy"><figcaption>Archaeopteryx</figcaption></figure>
+<figure><img src="../img/dinos/amargasaurus.jpg" alt="Amargasaurus" loading="lazy"><figcaption>Amargasaurus</figcaption></figure>
+</div>
+</section>
+</main>
+<footer><div class="envoltura">© 2026 Camilo Ramírez · Medellín · <a href="mailto:hola@supercladgame.com">hola@supercladgame.com</a></div></footer>
+<div class="asteroide" aria-hidden="true"><svg viewBox="0 0 220 12"><defs><linearGradient id="cola" x1="0" x2="1"><stop offset="0" stop-color="#ffd9a0" stop-opacity="0"/><stop offset="1" stop-color="#fff3df"/></linearGradient></defs><path d="M0 6L206 3.2A2.8 2.8 0 0 1 206 8.8Z" fill="url(#cola)"/><circle cx="208" cy="6" r="3.2" fill="#fff8ec"/></svg></div><div class="destello" aria-hidden="true"></div>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var a=document.querySelector('.asteroide'), d=document.querySelector('.destello');
+  function caer(){
+    a.classList.remove('cae'); d.classList.remove('brilla'); void a.offsetWidth;
+    a.classList.add('cae'); d.classList.add('brilla');
+  }
+  setInterval(caer, 66000);   // 66 segundos, por los 66 millones de años
+})();
+</script>
+</body>
+</html>
