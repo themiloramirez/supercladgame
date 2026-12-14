@@ -152,3 +152,11 @@ body.dinos .colectiva figcaption{color:#b8ab99}
 @keyframes brillo{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.el path{stroke-dashoffset:0}}
+
+/* cuentos de /seres */
+.cuento{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start;max-width:860px;margin:0 auto 48px}
+.cuento img{border-radius:6px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.cuento .elemento{justify-content:flex-start}
+.cuento .sub{font-style:italic;color:var(--tinta-suave);margin-bottom:.8em}
+.cuento .moraleja{font-style:italic}
+@media (max-width:620px){.cuento{grid-template-columns:120px minmax(0,1fr);gap:16px}}

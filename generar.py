@@ -93,7 +93,7 @@ inicio = cabeza("SuperClad · juegos de fantasía científica",
 <section class="envoltura" aria-label="Colecciones">
 <div class="puertas">
 <a class="puerta" href="dinos/"><img src="img/colectivas/dinos.jpg" alt="Tyrannosaurus, Triceratops y Ankylosaurus en Hell Creek mientras cae el asteroide" style="object-position:45% 50%"><span><b>Dinos</b><i>48 dinosaurios, 6 bandos, cero relleno</i></span></a>
-<a class="puerta" href="seres/"><img src="img/colectivas/seres.jpg" alt="Los doce seres fantásticos en un paisaje de las cuatro estaciones"><span><b>Seres</b><i>Fantastic Beings: mitos para jugar y leer</i></span></a>
+<a class="puerta" href="seres/"><img src="img/colectivas/seres.jpg" alt="Los doce seres fantásticos en un paisaje de las cuatro estaciones"><span><b>Seres</b><i>Mitos para jugar y leer</i></span></a>
 </div>
 </section>
 
@@ -217,6 +217,19 @@ for i in range(4):
 
 reglas = "".join(regla(ins_es[i], ins_en[i]) for i in range(3))
 
+def cuento(es, en, i):
+    img = os.path.basename(col(es, "fb_img"))
+    caras = "".join(f"""<div lang="{l}">
+<h3>{e(col(r,"fb_nombre"))}</h3>
+<p class="sub">{e(col(r,"fb_desc1"))} · {e(col(r,"fb_desc2"))}</p>
+<p>{e(col(r,"rv_cuento"))}</p>
+<p class="moraleja">{e(col(r,"rv_moraleja"))}</p></div>""" for r, l in ((es, "es"), (en, "en")))
+    return f'<article class="cuento"><img src="../img/seres/{img}" alt="{e(col(es,"fb_nombre"))}" loading="lazy"><div class="texto"><div class="elemento">{ELEMENTOS[i]}</div>{caras}</div></article>'
+
+ELEGIDAS = [0, 4, 7, 10]   # una por estación: Unicornia, Sirena, Circe, Reina de las Nieves
+cuentos = "\n".join(cuento(seres_es[j], seres_en[j], i) for i, j in enumerate(ELEGIDAS))
+
+
 IDIOMA_JS = """<script>
 (function(){
   var raiz=document.documentElement, q=new URLSearchParams(location.search).get('lang'), guardado=null;
@@ -231,28 +244,22 @@ IDIOMA_JS = """<script>
 
 selector = '<span class="idiomas"><button data-l="es" aria-pressed="true">ES</button><button data-l="en" aria-pressed="false">EN</button></span>'
 
-seres = cabeza("SuperClad · Fantastic Beings", "SuperClad Fantastic Beings: 12 seres fantásticos, 4 estaciones. Reglas, cuentos y cartas.", "../", IDIOMA_JS, og="og_seres.jpg", ruta="seres/") + f"""
+seres = cabeza("SuperClad · Seres", "SuperClad Seres: doce seres míticos, cuatro estaciones. Un juego de cartas con cuentos.", "../", IDIOMA_JS, og="og_seres.jpg", ruta="seres/") + f"""
 <body class="seres">
 {barra("../", "seres", selector)}
 <main>
 <section class="portada envoltura">
 {logo("../", "C_sirena")}
-<p class="lema" lang="es">Fantastic Beings · doce seres, cuatro estaciones</p>
-<p class="lema" lang="en">Fantastic Beings · twelve beings, four seasons</p>
+<p class="lema" lang="es">Doce seres, cuatro estaciones</p>
+<p class="lema" lang="en">Twelve beings, four seasons</p>
 </section>
 <figure class="colectiva envoltura"><img src="../img/colectivas/seres.jpg" alt="Los doce seres fantásticos en un paisaje que va de la primavera al invierno"></figure>
 
-<section class="seccion envoltura" id="reglas">
-<h2 style="text-align:center"><span lang="es">Reglas</span><span lang="en">Rules</span></h2>
-<div class="reglas">
-{reglas}
-</div>
-</section>
-
-<section class="seccion envoltura" id="cartas">
-<h2 style="text-align:center"><span lang="es">Las cartas</span><span lang="en">The cards</span></h2>
+<section class="seccion envoltura" id="cuentos">
 <figure class="colectiva"><img src="../img/colectivas/tetraptico.jpg" alt="Perséfone en las cuatro estaciones" loading="lazy"><figcaption><span lang="es">Perséfone en las cuatro estaciones</span><span lang="en">Persephone through the four seasons</span></figcaption></figure>
-{estaciones}
+<h2 style="text-align:center"><span lang="es">Cuatro cuentos</span><span lang="en">Four tales</span></h2>
+<p class="lema" style="margin:0 0 36px"><span lang="es">Uno por estación. Los demás, y las reglas, viven en la caja.</span><span lang="en">One for each season. The rest, and the rules, live in the box.</span></p>
+{cuentos}
 </section>
 </main>
 {PIE}
